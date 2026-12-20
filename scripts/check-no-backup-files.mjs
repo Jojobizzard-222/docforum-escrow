@@ -7,14 +7,13 @@
 // `Frontend` job, not just the ones that happen to be in a build.
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-
-const FORBIDDEN = /\.(bak|orig|rej)$/i;
+import { isForbiddenBackupFile } from './backup-file-patterns.mjs';
 
 const tracked = execFileSync('git', ['ls-files'], { encoding: 'utf8' })
   .split('\n')
   .filter((file) => Boolean(file) && existsSync(file));
 
-const offenders = tracked.filter((file) => FORBIDDEN.test(file));
+const offenders = tracked.filter(isForbiddenBackupFile);
 
 if (offenders.length > 0) {
   console.error('✗ editor backup / merge artefacts are tracked:');

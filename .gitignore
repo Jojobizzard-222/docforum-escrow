@@ -11,6 +11,12 @@ sdk/docs-api/
 .env.local
 .dev-env.local
 *.log
+# Editor backups, lock files, and swap files.
+*~
+.#*
+.!*[0-9]!*
+*.swp
+*.swo
 .DS_Store
 scripts/load/out/
 action/dist/

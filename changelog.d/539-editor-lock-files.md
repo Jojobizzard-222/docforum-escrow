@@ -1,0 +1,1 @@
+Issue #539 (Phase E7): removed the tracked editor lock file and expanded the tracked-file guard to reject numbered editor locks, Emacs lock files, backup suffixes, Vim swap files, and `.DS_Store`. Added path-based Node tests and CI coverage.

@@ -227,6 +227,10 @@ jobs:
         working-directory: .
         run: node --test scripts/contract-change.test.mjs
 
+      - name: Test backup-file path matcher
+        working-directory: .
+        run: node --test scripts/check-no-backup-files.test.mjs
+
       - name: No tracked backup files
         working-directory: .
         run: node scripts/check-no-backup-files.mjs
