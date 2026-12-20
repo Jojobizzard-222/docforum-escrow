@@ -6,12 +6,11 @@
 // Runs against the git index, so it catches files committed by any PR on the
 // `Frontend` job, not just the ones that happen to be in a build.
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
 import { isForbiddenBackupFile } from './backup-file-patterns.mjs';
 
 const tracked = execFileSync('git', ['ls-files'], { encoding: 'utf8' })
   .split('\n')
-  .filter((file) => Boolean(file) && existsSync(file));
+  .filter(Boolean);
 
 const offenders = tracked.filter(isForbiddenBackupFile);
 
