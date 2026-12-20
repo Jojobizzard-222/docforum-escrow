@@ -15,7 +15,7 @@ const tracked = execFileSync('git', ['ls-files'], { encoding: 'utf8' })
 const offenders = tracked.filter(isForbiddenBackupFile);
 
 if (offenders.length > 0) {
-  console.error('✗ editor backup / merge artefacts are tracked:');
+  console.error('✗ editor backup / lock / merge artefacts are tracked:');
   for (const file of offenders) console.error(`  - ${file}`);
   console.error('\nDelete them and add the pattern to .gitignore.');
   process.exit(1);
